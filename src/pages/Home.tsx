@@ -1,186 +1,236 @@
-import { Network, Scale, ArrowLeftRight, Globe2, Landmark, Handshake, BarChart3, Zap } from "lucide-react"
-import PageHero from "../components/PageHero"
-import SectionWrapper from "../components/SectionWrapper"
-import StatBand from "../components/StatBand"
-import StepProcess from "../components/StepProcess"
-import PreviewCard from "../components/PreviewCard"
-import PullQuote from "../components/PullQuote"
-import FeatureCard from "../components/FeatureCard"
-import CTABanner from "../components/CTABanner"
-
-const previewCards = [
-  {
-    title: "The Challenge",
-    description:
-      "Discover why €50 trillion in global settlement infrastructure still leaves out two of the world's three largest economies.",
-    to: "/challenge",
-    icon: Globe2,
-  },
-  {
-    title: "Our Solution",
-    description:
-      "See how a new crossborder market infrastructure turns fragmented climate projects into investable, liquid assets.",
-    to: "/solution",
-    icon: Network,
-  },
-  {
-    title: "Impact in Action",
-    description:
-      "Explore illustrative case studies of how this infrastructure could transform real projects on the ground.",
-    to: "/impact",
-    icon: Globe2,
-  },
-  {
-    title: "Capital & Partners",
-    description:
-      "Learn what it takes to build a €3 trillion institution — and who's stepping up to fund it.",
-    to: "/capital",
-    icon: Landmark,
-  },
-  {
-    title: "Our Vision",
-    description:
-      "Understand the bigger picture: financial sovereignty for the Global South's green transition.",
-    to: "/vision",
-    icon: Handshake,
-  },
-]
+import {
+  Building2,
+  Globe2,
+  Layers,
+  ShieldAlert,
+  Workflow,
+  Landmark,
+  Scale,
+  ArrowLeftRight,
+  Network,
+} from "lucide-react"
+import { Link } from "react-router-dom"
+import Hero from "@/components/sections/hero/default"
+import Items from "@/components/sections/items/default"
+import Stats from "@/components/sections/stats/default"
+import CTA from "@/components/sections/cta/default"
+import BrandVisual from "@/components/site/BrandVisual"
+import { Section } from "@/components/ui/section"
+import { Badge } from "@/components/ui/badge"
+import { Item, ItemDescription, ItemTitle } from "@/components/ui/item"
+import { services } from "@/data/services"
 
 export default function Home() {
   return (
     <>
-      <PageHero
-        headline="Building the Financial Architecture for a Greener Global South"
-        subheadline="Bleumotion partners with governments, central banks and development institutions to design the market infrastructure that unlocks trillions in climate capital — for the countries that need it most."
-        ctas={[
-          { label: "Explore Our Solution", to: "/solution" },
-          { label: "Talk to Us", to: "/contact", variant: "outline" },
+      <Hero
+        badge={
+          <Badge
+            variant="outline"
+            className="animate-appear border-brand/40 text-brand"
+          >
+            <span className="text-brand/90">
+              Independent executive advisory · Dubai
+            </span>
+          </Badge>
+        }
+        title="Independent executive advice for financial‑market infrastructure"
+        description="BLEUMOTION helps CSDs, exchanges, central banks, regulators, governments and institutional investors turn capital-market objectives into institutional design, operating services and practical international connectivity."
+        buttons={[
+          { href: "/services", text: "Explore Services", variant: "default" },
+          { href: "/contact", text: "Talk to Us", variant: "glow" },
+        ]}
+        mockup={false}
+        className="pb-8 sm:pb-12 md:pb-16"
+      />
+
+      <Stats
+        items={[
+          {
+            label: "leadership",
+            value: "30",
+            suffix: "+",
+            description: "years of executive experience",
+          },
+          {
+            label: "markets",
+            value: "50",
+            suffix: "+",
+            description: "international markets worked across",
+          },
+          {
+            label: "services",
+            value: 5,
+            description: "focused advisory service areas",
+          },
+          {
+            label: "principals",
+            value: 2,
+            description: "senior partners leading engagements",
+          },
         ]}
       />
 
-      <SectionWrapper variant="white">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-lg leading-relaxed text-slate md:text-xl">
-            The world is racing to close a climate finance gap measured in
-            trillions, not billions. Every year of delay locks in higher
-            emissions and higher costs. The infrastructure to move capital at the
-            speed and scale this moment demands doesn't yet exist for most of the
-            Global South — and building it is no longer optional.
+      <Section>
+        <div className="max-w-container mx-auto flex max-w-3xl flex-col items-center text-center">
+          <h2 className="text-3xl font-semibold sm:text-5xl">
+            What BLEUMOTION does
+          </h2>
+          <p className="text-muted-foreground mt-6 text-lg text-balance sm:text-xl">
+            BLEUMOTION provides independent executive advice on sovereign
+            financial-market infrastructure, global custody, complex
+            cross-border capital markets and frozen financial assets. The work
+            covers infrastructure design, transformation and international
+            integration — with emphasis on governance, resilient institutional
+            design and disciplined delivery.
           </p>
+          <p className="text-muted-foreground mt-4 text-lg text-balance sm:text-xl">
+            The firm draws on more than thirty years of executive leadership and
+            experience across international markets, working with senior
+            decision-makers from assessment into execution.
+          </p>
+          <BrandVisual className="mt-10 w-full" />
         </div>
-      </SectionWrapper>
+      </Section>
 
-      <SectionWrapper variant="ice">
-        <StatBand
-          stats={[
-            {
-              value: "€50T+",
-              label:
-                "assets currently settled through existing global depositories",
-            },
-            {
-              value: "€3T",
-              label:
-                "proposed capital base for a new Global South market infrastructure",
-            },
-            {
-              value: "2 of 3",
-              label:
-                "of the world's largest economies largely excluded from today's cross-border settlement systems",
-            },
-          ]}
-        />
-      </SectionWrapper>
+      <Items
+        title="Who we advise"
+        items={[
+          {
+            title: "CSDs & exchanges",
+            description:
+              "Strategic priorities, operating design and international connectivity for post-trade institutions.",
+            icon: <Landmark className="size-5 stroke-1" />,
+          },
+          {
+            title: "Central banks & regulators",
+            description:
+              "Governance, institutional responsibilities and market-structure decisions with clear decision gates.",
+            icon: <Scale className="size-5 stroke-1" />,
+          },
+          {
+            title: "Governments & public sponsors",
+            description:
+              "Capital-market objectives translated into institutional design and delivery programmes.",
+            icon: <Building2 className="size-5 stroke-1" />,
+          },
+          {
+            title: "Financial institutions & investors",
+            description:
+              "Practical access, custody and post-trade questions that affect participation and outcomes.",
+            icon: <Network className="size-5 stroke-1" />,
+          },
+        ]}
+      />
 
-      <SectionWrapper variant="white">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-ice">
-            <Network className="h-7 w-7 text-royal" aria-hidden="true" />
+      <Items
+        title="Practical outcomes"
+        items={[
+          {
+            title: "Institutional design",
+            description:
+              "Requirements, responsibilities and board-ready decision frameworks.",
+            icon: <Scale className="size-5 stroke-1" />,
+          },
+          {
+            title: "Operating services",
+            description:
+              "Settlement, custody, servicing and participant workflows with clear ownership.",
+            icon: <ArrowLeftRight className="size-5 stroke-1" />,
+          },
+          {
+            title: "Transformation programmes",
+            description:
+              "Sequenced roadmaps from assessment into disciplined implementation.",
+            icon: <Workflow className="size-5 stroke-1" />,
+          },
+          {
+            title: "International connectivity",
+            description:
+              "Access options, dependencies and readiness for cross-border participation.",
+            icon: <Globe2 className="size-5 stroke-1" />,
+          },
+        ]}
+      />
+
+      <Section>
+        <div className="max-w-container mx-auto flex flex-col items-center gap-10">
+          <div className="max-w-[640px] text-center">
+            <h2 className="text-3xl font-semibold sm:text-5xl">Services</h2>
+            <p className="text-muted-foreground mt-4 text-lg">
+              Five service areas spanning FMI transformation, international
+              access, post-trade services, restricted assets and programme
+              delivery.
+            </p>
           </div>
-          <p className="text-lg leading-relaxed text-slate md:text-xl">
-            The world has no shortage of capital looking for sustainable
-            returns. What's missing is the plumbing that connects it to the
-            projects that need it. That's the gap Bleumotion is closing.
+          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => {
+              const Icon = service.icon
+              return (
+                <Link
+                  key={service.id}
+                  to={`/services#${service.id}`}
+                  className="surface-card surface-card-interactive group p-6"
+                >
+                  <Item>
+                    <ItemTitle className="flex items-center gap-3">
+                      <span className="bg-brand/10 text-brand flex size-10 items-center justify-center rounded-xl">
+                        <Icon className="size-5 stroke-1" />
+                      </span>
+                      {service.title}
+                    </ItemTitle>
+                    <ItemDescription className="max-w-none">
+                      {service.summary}
+                    </ItemDescription>
+                  </Item>
+                </Link>
+              )
+            })}
+          </div>
+          <div className="text-muted-foreground flex flex-wrap justify-center gap-4 text-sm">
+            <span className="inline-flex items-center gap-1">
+              <Building2 className="size-4" /> FMI
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Globe2 className="size-4" /> Custody
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Layers className="size-4" /> Funds & ETFs
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <ShieldAlert className="size-4" /> Restricted assets
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Workflow className="size-4" /> Delivery
+            </span>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="surface-card max-w-container mx-auto max-w-3xl p-8 text-center sm:p-12">
+          <h2 className="text-3xl font-semibold sm:text-5xl">
+            Global South cross-border market infrastructure
+          </h2>
+          <p className="text-muted-foreground mt-6 text-lg text-balance">
+            Many markets face fragmented rules, perceived investment risk,
+            limited scale and complex cross-border post-trade processes.
+            BLEUMOTION advises on these questions as an independent firm —
+            helping clients evaluate options and design practical connectivity,
+            not sponsoring or launching a new international depository.
           </p>
+          <Link
+            to="/market-infrastructure"
+            className="text-brand mt-8 inline-flex text-sm font-semibold underline-offset-4 hover:underline"
+          >
+            Read the perspective →
+          </Link>
         </div>
-      </SectionWrapper>
+      </Section>
 
-      <SectionWrapper variant="ice">
-        <StepProcess
-          title="How It Works"
-          steps={[
-            {
-              icon: Scale,
-              title: "Standardize",
-              description:
-                "Member states adopt a single, unified green taxonomy, replacing dozens of conflicting national definitions.",
-            },
-            {
-              icon: Network,
-              title: "Aggregate",
-              description:
-                "Individual projects are bundled into diversified baskets, turning small, fragmented deals into large, tradable instruments.",
-            },
-            {
-              icon: ArrowLeftRight,
-              title: "Settle",
-              description:
-                "A dedicated cross-border settlement layer issues and trades green-backed securities with the same trust and efficiency as global markets.",
-            },
-          ]}
-        />
-      </SectionWrapper>
-
-      <SectionWrapper variant="white">
-        <h2 className="mb-10 text-center text-2xl font-bold text-midnight md:text-3xl">
-          Explore Bleumotion
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {previewCards.map((card) => (
-            <PreviewCard key={card.to} {...card} />
-          ))}
-        </div>
-      </SectionWrapper>
-
-      <SectionWrapper variant="ice">
-        <PullQuote>
-          A sustainable future shouldn't be a privilege reserved for nations
-          with mature capital markets. It should be within reach of every nation
-          with the resources, the ambition, and the will to build it.
-        </PullQuote>
-      </SectionWrapper>
-
-      <SectionWrapper variant="white">
-        <h2 className="mb-10 text-center text-2xl font-bold text-midnight md:text-3xl">
-          Who We Work With
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <FeatureCard
-            icon={Landmark}
-            title="Governments & Central Banks"
-            description="Shaping taxonomy standards and adopting Euroclearability milestones."
-          />
-          <FeatureCard
-            icon={Handshake}
-            title="Multilateral Development Banks"
-            description="Structuring blended finance and de-risking mechanisms."
-          />
-          <FeatureCard
-            icon={BarChart3}
-            title="Institutional Investors"
-            description="Accessing scalable, de-risked green assets at investment grade."
-          />
-          <FeatureCard
-            icon={Zap}
-            title="Project Developers"
-            description="Moving from early-stage concept to investment-ready faster."
-          />
-        </div>
-      </SectionWrapper>
-
-      <CTABanner
-        headline="Ready to help build the financial architecture for a greener Global South?"
-        buttonLabel="Get in Touch"
+      <CTA
+        title="Ready to discuss a market-infrastructure or cross-border connectivity mandate?"
+        buttons={[{ href: "/contact", text: "Get in Touch", variant: "default" }]}
       />
     </>
   )

@@ -1,14 +1,35 @@
 import { useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
-import { MapPin, Building, Mail, Share2 } from "lucide-react"
-import PageHero from "../components/PageHero"
-import SectionWrapper from "../components/SectionWrapper"
-import FeatureCard from "../components/FeatureCard"
-import FAQ from "../components/FAQ"
-import Button from "../components/Button"
-import Logo from "../components/Logo"
-import { companyInfo, contactEmail, socialLinks } from "../config/site"
-import { Landmark, Handshake, Zap, BookOpen } from "lucide-react"
+import {
+  MapPin,
+  Building,
+  Mail,
+  Share2,
+  Landmark,
+  Handshake,
+  Scale,
+  Building2,
+} from "lucide-react"
+import Hero from "@/components/sections/hero/default"
+import Items from "@/components/sections/items/default"
+import FAQ from "@/components/sections/faq/default"
+import { Section } from "@/components/ui/section"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import BrandLogo from "@/components/Logo"
+import {
+  companyInfo,
+  contactEmail,
+  contacts,
+  socialLinks,
+} from "@/config/site"
 
 export default function Contact() {
   const [formError, setFormError] = useState<string | null>(null)
@@ -19,7 +40,7 @@ export default function Contact() {
 
     if (!contactEmail) {
       setFormError(
-        "Our contact email is being finalized. Please check back soon or visit us at our Dubai office."
+        "Please email us directly using the addresses listed on this page."
       )
       return
     }
@@ -32,239 +53,261 @@ export default function Contact() {
     const message = data.get("message") as string
 
     const subject = encodeURIComponent(
-      `Bleumotion Inquiry from ${name}${organization ? ` (${organization})` : ""}`
+      `BLEUMOTION inquiry from ${name}${organization ? ` (${organization})` : ""}`
     )
     const body = encodeURIComponent(
       `Name: ${name}\nOrganization: ${organization}\nEmail: ${email}\n\n${message}`
     )
 
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${contactEmail}?cc=${encodeURIComponent(contacts.sudip.email)}&subject=${subject}&body=${body}`
   }
 
   return (
     <>
-      <PageHero
-        headline="Let's Build This Together"
-        subheadline="Whether you're a government institution, development bank, or private investor exploring the future of Global South climate finance, we'd like to hear from you."
+      <Hero
+        badge={
+          <Badge
+            variant="outline"
+            className="animate-appear border-brand/40 text-brand"
+          >
+            <span className="text-brand/90">Contact</span>
+          </Badge>
+        }
+        title="Get in touch"
+        description="Whether you lead a CSD, exchange, central bank, public sponsor or institutional investor programme, we welcome a focused conversation about your next decision."
+        buttons={false}
+        mockup={false}
+        className="pb-12 sm:pb-16 md:pb-20"
       />
 
-      <SectionWrapper variant="white">
-        <h2 className="mb-10 text-center text-2xl font-bold text-midnight md:text-3xl">
-          Ways to Get Involved
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          <FeatureCard
-            icon={Landmark}
-            title="Governments & Central Banks"
-            description="Join the founding coalition and help shape the unified taxonomy and governance model."
-          />
-          <FeatureCard
-            icon={Handshake}
-            title="Development Banks & Investors"
-            description="Explore co-investment and de-risking partnership opportunities."
-          />
-          <FeatureCard
-            icon={Zap}
-            title="Project Developers"
-            description="Submit your climate or infrastructure project for future pipeline consideration."
-          />
-          <FeatureCard
-            icon={BookOpen}
-            title="Media & Researchers"
-            description="Request briefings, background material, or interviews."
-          />
-        </div>
-      </SectionWrapper>
+      <Items
+        title="Who typically reaches out"
+        items={[
+          {
+            title: "CSD & exchange executives",
+            description:
+              "Strategy, operating design, international access and delivery programmes.",
+            icon: <Building2 className="size-5 stroke-1" />,
+          },
+          {
+            title: "Central banks & regulators",
+            description:
+              "Governance, market-structure choices and institutional responsibilities.",
+            icon: <Scale className="size-5 stroke-1" />,
+          },
+          {
+            title: "Governments & public sponsors",
+            description:
+              "Capital-market objectives that need institutional design and execution support.",
+            icon: <Landmark className="size-5 stroke-1" />,
+          },
+          {
+            title: "Financial institutions & investors",
+            description:
+              "Custody, access and post-trade questions that affect participation.",
+            icon: <Handshake className="size-5 stroke-1" />,
+          },
+        ]}
+      />
 
-      <SectionWrapper variant="ice">
-        <div className="grid gap-12 md:grid-cols-2">
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-2xl bg-white p-6 shadow-md shadow-sky/10 sm:p-8"
-            noValidate
-          >
-            <h2 className="text-xl font-semibold text-midnight">
-              Send us a message
-            </h2>
-
-            <div className="mt-6 space-y-5">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-midnight"
-                >
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="mt-1 w-full rounded-lg border border-sky/30 px-4 py-3 text-slate focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="organization"
-                  className="block text-sm font-medium text-midnight"
-                >
-                  Organization
-                </label>
-                <input
-                  type="text"
-                  id="organization"
-                  name="organization"
-                  className="mt-1 w-full rounded-lg border border-sky/30 px-4 py-3 text-slate focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-midnight"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="mt-1 w-full rounded-lg border border-sky/30 px-4 py-3 text-slate focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-midnight"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  required
-                  className="mt-1 w-full resize-y rounded-lg border border-sky/30 px-4 py-3 text-slate focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20"
-                />
-              </div>
-            </div>
-
-            {formError && (
-              <p className="mt-4 text-sm text-royal" role="alert">
-                {formError}
-              </p>
-            )}
-
-            <div className="mt-6">
-              <Button type="submit" variant="primary" fullWidth>
-                Send Message
-              </Button>
-            </div>
-          </form>
-
-          <div className="flex flex-col justify-center">
-            <Logo size="lg" theme="light" className="mb-6" />
-            <h2 className="text-xl font-semibold text-midnight">
-              Office &amp; Social
-            </h2>
-            <div className="mt-6 space-y-4">
-              <div className="flex items-start gap-3">
-                <Building
-                  className="mt-0.5 h-5 w-5 shrink-0 text-royal"
-                  aria-hidden="true"
-                />
-                <p className="text-slate">{companyInfo.name}</p>
-              </div>
-              <div className="flex items-start gap-3">
-                <MapPin
-                  className="mt-0.5 h-5 w-5 shrink-0 text-royal"
-                  aria-hidden="true"
-                />
-                <p className="text-slate">{companyInfo.address}</p>
-              </div>
-              {contactEmail && (
-                <div className="flex items-start gap-3">
-                  <Mail
-                    className="mt-0.5 h-5 w-5 shrink-0 text-royal"
-                    aria-hidden="true"
-                  />
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    className="text-slate transition-colors hover:text-royal"
+      <Section>
+        <div className="max-w-container mx-auto grid gap-6 md:grid-cols-2">
+          <Card className="surface-card ring-0">
+            <CardHeader>
+              <CardTitle>Send a message</CardTitle>
+              <CardDescription>
+                Opens your email client to {contacts.stephan.email}, with{" "}
+                {contacts.sudip.email} copied.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-1 block text-sm font-medium"
                   >
-                    {contactEmail}
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    className="border-input bg-background focus:ring-ring w-full rounded-md border px-4 py-3 text-sm focus:ring-2 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="organization"
+                    className="mb-1 block text-sm font-medium"
+                  >
+                    Organization
+                  </label>
+                  <input
+                    type="text"
+                    id="organization"
+                    name="organization"
+                    className="border-input bg-background focus:ring-ring w-full rounded-md border px-4 py-3 text-sm focus:ring-2 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-1 block text-sm font-medium"
+                  >
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    className="border-input bg-background focus:ring-ring w-full rounded-md border px-4 py-3 text-sm focus:ring-2 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="mb-1 block text-sm font-medium"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    required
+                    className="border-input bg-background focus:ring-ring w-full resize-y rounded-md border px-4 py-3 text-sm focus:ring-2 focus:outline-none"
+                  />
+                </div>
+                {formError && (
+                  <p className="text-destructive text-sm" role="alert">
+                    {formError}
+                  </p>
+                )}
+                <Button type="submit" variant="default" className="w-full">
+                  Send Message
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          <Card className="surface-card flex flex-col justify-center ring-0">
+            <CardHeader>
+              <BrandLogo size="lg" variant="horizontal" className="mb-2" />
+              <CardTitle>Direct contacts</CardTitle>
+              <CardDescription>
+                Prefer email? Reach the principals directly.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-start gap-3">
+                <Building className="text-brand mt-0.5 size-5 shrink-0" />
+                <p className="text-muted-foreground">{companyInfo.name}</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <MapPin className="text-brand mt-0.5 size-5 shrink-0" />
+                <p className="text-muted-foreground">{companyInfo.address}</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail className="text-brand mt-0.5 size-5 shrink-0" />
+                <div className="space-y-2">
+                  <div>
+                    <p className="text-sm font-medium">{contacts.stephan.name}</p>
+                    <a
+                      href={`mailto:${contacts.stephan.email}`}
+                      className="text-muted-foreground hover:text-foreground break-all text-sm"
+                    >
+                      {contacts.stephan.email}
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">{contacts.sudip.name}</p>
+                    <a
+                      href={`mailto:${contacts.sudip.email}`}
+                      className="text-muted-foreground hover:text-foreground break-all text-sm"
+                    >
+                      {contacts.sudip.email}
+                    </a>
+                  </div>
+                </div>
+              </div>
+              {socialLinks.linkedin && (
+                <div className="flex items-start gap-3">
+                  <Share2 className="text-brand mt-0.5 size-5 shrink-0" />
+                  <a
+                    href={socialLinks.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground text-sm"
+                  >
+                    BLEUMOTION on LinkedIn
                   </a>
                 </div>
               )}
-              <div className="flex items-start gap-3">
-                <Share2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-royal"
-                  aria-hidden="true"
-                />
-                <div className="space-y-1 text-slate">
-                  {socialLinks.linkedin ? (
-                    <a
-                      href={socialLinks.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block transition-colors hover:text-royal"
-                    >
-                      LinkedIn
-                    </a>
-                  ) : (
-                    <span className="text-slate/60">LinkedIn — coming soon</span>
-                  )}
-                  {socialLinks.x ? (
-                    <a
-                      href={socialLinks.x}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block transition-colors hover:text-royal"
-                    >
-                      X (Twitter)
-                    </a>
-                  ) : (
-                    <span className="text-slate/60">X (Twitter) — coming soon</span>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
-      </SectionWrapper>
+      </Section>
 
-      <SectionWrapper variant="white">
-        <FAQ
-          title="Frequently Asked Questions"
-          items={[
-            {
-              question: "How can my country get involved?",
-              answer:
-                "Reach out via the form above — our team will share details on the founding coalition process and current Euroclearability milestones.",
-            },
-            {
-              question: "Is BleuMotion a bank or financial institution?",
-              answer:
-                "No. BleuMotion is an advisory firm helping design and convene the infrastructure, governance, and standards needed to bring this institution to life.",
-            },
-            {
-              question: "What's the timeline for getting started?",
-              answer:
-                'Timelines vary by country readiness — see "The Road Ahead" on Our Vision for the overall phased approach.',
-            },
-          ]}
-        />
-        <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-slate">
-          For the full phased roadmap, visit{" "}
-          <Link to="/vision" className="font-medium text-royal hover:text-electric">
-            Our Vision
+      <FAQ
+        title="Frequently asked questions"
+        items={[
+          {
+            question: "What does BLEUMOTION do?",
+            answer: (
+              <p className="text-muted-foreground mb-4 max-w-[640px]">
+                BLEUMOTION is an independent executive advisory firm. We help
+                institutions assess, design and deliver sovereign
+                financial-market infrastructure, global custody arrangements,
+                post-trade services and related transformation programmes.
+              </p>
+            ),
+          },
+          {
+            question:
+              "Is BLEUMOTION a bank or market infrastructure operator?",
+            answer: (
+              <p className="text-muted-foreground mb-4 max-w-[640px]">
+                No. BLEUMOTION does not operate a depository, bank or trading
+                venue. We provide independent advice to the institutions that
+                own those agendas.
+              </p>
+            ),
+          },
+          {
+            question: "How should we start a conversation?",
+            answer: (
+              <p className="text-muted-foreground mb-4 max-w-[640px]">
+                Email Stephan or Sudip directly, or use the form above. A short
+                note on your institution, the decision you need to support and
+                the desired outcome is enough to begin.
+              </p>
+            ),
+          },
+        ]}
+      />
+
+      <Section>
+        <p className="text-muted-foreground mx-auto max-w-3xl text-center text-sm">
+          For service detail, see{" "}
+          <Link
+            to="/services"
+            className="text-foreground font-medium underline-offset-4 hover:underline"
+          >
+            Services
+          </Link>
+          . For firm background, see{" "}
+          <Link
+            to="/about"
+            className="text-foreground font-medium underline-offset-4 hover:underline"
+          >
+            About
           </Link>
           .
         </p>
-      </SectionWrapper>
+      </Section>
     </>
   )
 }

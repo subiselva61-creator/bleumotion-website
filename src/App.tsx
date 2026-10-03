@@ -1,11 +1,10 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom"
 import Layout from "./components/Layout"
 import Home from "./pages/Home"
-import Challenge from "./pages/Challenge"
-import Solution from "./pages/Solution"
-import Impact from "./pages/Impact"
-import Capital from "./pages/Capital"
-import Vision from "./pages/Vision"
+import Services from "./pages/Services"
+import MarketInfrastructure from "./pages/MarketInfrastructure"
+import About from "./pages/About"
+import Team from "./pages/Team"
 import Contact from "./pages/Contact"
 
 export default function App() {
@@ -14,12 +13,29 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/challenge" element={<Challenge />} />
-          <Route path="/solution" element={<Solution />} />
-          <Route path="/impact" element={<Impact />} />
-          <Route path="/capital" element={<Capital />} />
-          <Route path="/vision" element={<Vision />} />
+          <Route path="/services" element={<Services />} />
+          <Route
+            path="/market-infrastructure"
+            element={<MarketInfrastructure />}
+          />
+          <Route path="/about" element={<About />} />
+          <Route path="/team" element={<Team />} />
           <Route path="/contact" element={<Contact />} />
+
+          <Route
+            path="/challenge"
+            element={<Navigate to="/market-infrastructure" replace />}
+          />
+          <Route
+            path="/solution"
+            element={<Navigate to="/market-infrastructure" replace />}
+          />
+          <Route path="/impact" element={<Navigate to="/services" replace />} />
+          <Route
+            path="/capital"
+            element={<Navigate to="/services" replace />}
+          />
+          <Route path="/vision" element={<Navigate to="/about" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>
