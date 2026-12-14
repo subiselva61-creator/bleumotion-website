@@ -6,7 +6,7 @@ function Item({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item"
-      className={cn("text-foreground flex flex-col gap-4 p-4", className)}
+      className={cn("text-foreground flex flex-col gap-3", className)}
       {...props}
     />
   );
@@ -30,7 +30,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-description"
       className={cn(
-        "text-muted-foreground flex max-w-[240px] flex-col gap-2 text-sm text-balance",
+        "text-muted-foreground flex max-w-none flex-col gap-2 text-sm text-balance",
         className,
       )}
       {...props}

@@ -1,237 +1,139 @@
-import {
-  Building2,
-  Globe2,
-  Layers,
-  ShieldAlert,
-  Workflow,
-  Landmark,
-  Scale,
-  ArrowLeftRight,
-  Network,
-} from "lucide-react"
-import { Link } from "react-router-dom"
-import Hero from "@/components/sections/hero/default"
-import Items from "@/components/sections/items/default"
-import Stats from "@/components/sections/stats/default"
-import CTA from "@/components/sections/cta/default"
-import BrandVisual from "@/components/site/BrandVisual"
-import { Section } from "@/components/ui/section"
-import { Badge } from "@/components/ui/badge"
-import { Item, ItemDescription, ItemTitle } from "@/components/ui/item"
-import { services } from "@/data/services"
+import { useNavigate } from "react-router-dom"
+import LilacMeadowLanding from "@/components/ui/lilac-meadow-landing"
+import { navLinks, socialLinks, contacts } from "@/config/site"
 
 export default function Home() {
+  const navigate = useNavigate()
+
   return (
-    <>
-      <Hero
-        badge={
-          <Badge
-            variant="outline"
-            className="animate-appear border-brand/40 text-brand"
-          >
-            <span className="text-brand/90">
-              Independent executive advisory · Dubai
-            </span>
-          </Badge>
-        }
-        title="Independent executive advice for financial‑market infrastructure"
-        description="BLEUMOTION helps CSDs, exchanges, central banks, regulators, governments and institutional investors turn capital-market objectives into institutional design, operating services and practical international connectivity."
-        buttons={[
-          { href: "/services", text: "Explore Services", variant: "default" },
-          { href: "/contact", text: "Talk to Us", variant: "glow" },
-        ]}
-        mockup={false}
-        className="pb-8 sm:pb-12 md:pb-16"
-      />
-
-      <Stats
-        items={[
-          {
-            label: "leadership",
-            value: "30",
-            suffix: "+",
-            description: "years of executive experience",
-          },
-          {
-            label: "markets",
-            value: "50",
-            suffix: "+",
-            description: "international markets worked across",
-          },
-          {
-            label: "services",
-            value: 5,
-            description: "focused advisory service areas",
-          },
-          {
-            label: "principals",
-            value: 2,
-            description: "senior partners leading engagements",
-          },
-        ]}
-      />
-
-      <Section>
-        <div className="max-w-container mx-auto flex max-w-3xl flex-col items-center text-center">
-          <h2 className="text-3xl font-semibold sm:text-5xl">
-            What BLEUMOTION does
-          </h2>
-          <p className="text-muted-foreground mt-6 text-lg text-balance sm:text-xl">
-            BLEUMOTION provides independent executive advice on sovereign
-            financial-market infrastructure, global custody, complex
-            cross-border capital markets and frozen financial assets. The work
-            covers infrastructure design, transformation and international
-            integration — with emphasis on governance, resilient institutional
-            design and disciplined delivery.
-          </p>
-          <p className="text-muted-foreground mt-4 text-lg text-balance sm:text-xl">
-            The firm draws on more than thirty years of executive leadership and
-            experience across international markets, working with senior
-            decision-makers from assessment into execution.
-          </p>
-          <BrandVisual className="mt-10 w-full" />
-        </div>
-      </Section>
-
-      <Items
-        title="Who we advise"
-        items={[
-          {
-            title: "CSDs & exchanges",
-            description:
-              "Strategic priorities, operating design and international connectivity for post-trade institutions.",
-            icon: <Landmark className="size-5 stroke-1" />,
-          },
-          {
-            title: "Central banks & regulators",
-            description:
-              "Governance, institutional responsibilities and market-structure decisions with clear decision gates.",
-            icon: <Scale className="size-5 stroke-1" />,
-          },
-          {
-            title: "Governments & public sponsors",
-            description:
-              "Capital-market objectives translated into institutional design and delivery programmes.",
-            icon: <Building2 className="size-5 stroke-1" />,
-          },
-          {
-            title: "Financial institutions & investors",
-            description:
-              "Practical access, custody and post-trade questions that affect participation and outcomes.",
-            icon: <Network className="size-5 stroke-1" />,
-          },
-        ]}
-      />
-
-      <Items
-        title="Practical outcomes"
-        items={[
-          {
-            title: "Institutional design",
-            description:
-              "Requirements, responsibilities and board-ready decision frameworks.",
-            icon: <Scale className="size-5 stroke-1" />,
-          },
-          {
-            title: "Operating services",
-            description:
-              "Settlement, custody, servicing and participant workflows with clear ownership.",
-            icon: <ArrowLeftRight className="size-5 stroke-1" />,
-          },
-          {
-            title: "Transformation programmes",
-            description:
-              "Sequenced roadmaps from assessment into disciplined implementation.",
-            icon: <Workflow className="size-5 stroke-1" />,
-          },
-          {
-            title: "International connectivity",
-            description:
-              "Access options, dependencies and readiness for cross-border participation.",
-            icon: <Globe2 className="size-5 stroke-1" />,
-          },
-        ]}
-      />
-
-      <Section>
-        <div className="max-w-container mx-auto flex flex-col items-center gap-10">
-          <div className="max-w-[640px] text-center">
-            <h2 className="text-3xl font-semibold sm:text-5xl">Services</h2>
-            <p className="text-muted-foreground mt-4 text-lg">
-              Five service areas spanning FMI transformation, international
-              access, post-trade services, restricted assets and programme
-              delivery.
-            </p>
-          </div>
-          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => {
-              const Icon = service.icon
-              return (
-                <Link
-                  key={service.id}
-                  to={`/services#${service.id}`}
-                  className="surface-card surface-card-interactive group p-6"
-                >
-                  <Item>
-                    <ItemTitle className="flex items-center gap-3">
-                      <span className="bg-brand/10 text-brand flex size-10 items-center justify-center rounded-xl">
-                        <Icon className="size-5 stroke-1" />
-                      </span>
-                      {service.title}
-                    </ItemTitle>
-                    <ItemDescription className="max-w-none">
-                      {service.summary}
-                    </ItemDescription>
-                  </Item>
-                </Link>
-              )
-            })}
-          </div>
-          <div className="text-muted-foreground flex flex-wrap justify-center gap-4 text-sm">
-            <span className="inline-flex items-center gap-1">
-              <Building2 className="size-4" /> FMI
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Globe2 className="size-4" /> Custody
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Layers className="size-4" /> Funds & ETFs
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <ShieldAlert className="size-4" /> Restricted assets
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Workflow className="size-4" /> Delivery
-            </span>
-          </div>
-        </div>
-      </Section>
-
-      <Section>
-        <div className="surface-card max-w-container mx-auto max-w-3xl p-8 text-center sm:p-12">
-          <h2 className="text-3xl font-semibold sm:text-5xl">
-            Global South cross-border market infrastructure
-          </h2>
-          <p className="text-muted-foreground mt-6 text-lg text-balance">
-            Many markets face fragmented rules, perceived investment risk,
-            limited scale and complex cross-border post-trade processes.
-            BLEUMOTION advises on these questions as an independent firm —
-            helping clients evaluate options and design practical connectivity,
-            not sponsoring or launching a new international depository.
-          </p>
-          <Link
-            to="/market-infrastructure"
-            className="text-brand mt-8 inline-flex text-sm font-semibold underline-offset-4 hover:underline"
-          >
-            Read the perspective →
-          </Link>
-        </div>
-      </Section>
-
-      <CTA
-        title="Ready to discuss a market-infrastructure or cross-border connectivity mandate?"
-        buttons={[{ href: "/contact", text: "Get in Touch", variant: "default" }]}
-      />
-    </>
+    <LilacMeadowLanding
+      chrome={false}
+      showCalculator={false}
+      brand="BLEUMOTION"
+      tokenName="BLEUMOTION"
+      ticker="BLM"
+      palette="cornflower"
+      theme="auto"
+      height="auto"
+      logo={
+        <img
+          src="/logo-mark.png"
+          alt=""
+          className="h-[18px] w-auto"
+          aria-hidden="true"
+        />
+      }
+      nav={navLinks.map((l) => ({ label: l.label, href: l.path }))}
+      cta={{ label: "Get in Touch", href: "/contact" }}
+      hero={{
+        title: "Independent advice\nfor financial markets",
+        subtitle:
+          "BLEUMOTION helps FMIs, exchanges, central banks, regulators, governments and institutional investors turn financial-market objectives into institutional design, operating services and practical international connectivity.",
+        action: { label: "Explore Services", href: "/services" },
+      }}
+      intro={{
+        title: "What is BLEUMOTION?",
+        body: "An independent executive advisory firm focused on financial markets, including management of pre- and post-trade financial market infrastructure, evolving market regulations, global custody and payment systems administration, and complex cross-border capital flows across markets.",
+        action: { label: "About the firm", href: "/about" },
+      }}
+      features={[
+        {
+          title: "Institutional\ndesign",
+          body: "Requirements, responsibilities and board-ready decision frameworks for financial market infrastructures.",
+          visual: "flower",
+        },
+        {
+          title: "Custody &\ndigitalisation",
+          body: "International access, global custody readiness, and the path from legacy systems to digital operating environments.",
+          visual: "peg",
+        },
+        {
+          title: "Disciplined\ndelivery",
+          body: "Programme governance, vendor selection and implementation milestones from assessment into execution.",
+          visual: "autopilot",
+        },
+      ]}
+      backers={[]}
+      useCasesCopy={{
+        kicker: "Who we advise",
+        title: "Institutions we support",
+        body: "Senior decision-makers across public and private market infrastructure agendas.",
+      }}
+      useCases={[
+        {
+          id: "fmi",
+          title: "FMIs & exchanges",
+          body: "Strategic priorities, operating design and international connectivity for financial market infrastructures — including digitalisation and EU settlement platform readiness.",
+          action: { label: "View services", href: "/services" },
+          art: "temple",
+        },
+        {
+          id: "public",
+          title: "Central banks & governments",
+          body: "Governance, institutional responsibilities and market-structure decisions with clear decision gates — translating policy ambition into executable programmes.",
+          action: { label: "Talk to us", href: "/contact" },
+          art: "blocks",
+        },
+        {
+          id: "investors",
+          title: "Institutions & investors",
+          body: "Practical access, custody and post-trade questions that affect participation and outcomes across jurisdictions.",
+          action: { label: "Read the perspective", href: "/market-infrastructure" },
+          art: "vault",
+        },
+      ]}
+      faqCopy={{
+        kicker: "FAQ",
+        title: "Questions, answered",
+        body: "A short orientation before a first conversation.",
+      }}
+      faqs={[
+        {
+          q: "What does BLEUMOTION do?",
+          a: "BLEUMOTION is an independent executive advisory firm focused on financial markets, FMI, global custody, payment systems and cross-border connectivity — from assessment into delivery.",
+        },
+        {
+          q: "Is BLEUMOTION a bank or market infrastructure operator?",
+          a: "No. BLEUMOTION does not operate a depository, bank or trading venue. We provide independent advice to the institutions that own those agendas.",
+        },
+        {
+          q: "How should we start a conversation?",
+          a: `Email ${contacts.stephan.name} or ${contacts.sudip.name} directly, or use the contact form. A short note on your institution, the decision you need to support and the desired outcome is enough to begin.`,
+        },
+      ]}
+      join={{
+        title: "Ready to discuss a mandate?",
+        body: "Share your email and we will follow up — or go straight to the contact page for a fuller note.",
+        placeholder: "you@institution.com",
+        action: "Get in Touch",
+        success: "Thanks — open your mail client if it does not appear, or visit Contact.",
+      }}
+      onJoin={async (email) => {
+        navigate(`/contact?email=${encodeURIComponent(email)}`)
+      }}
+      tagline="Independent executive advisory for financial markets and FMI."
+      columns={[
+        {
+          title: "Explore",
+          links: [
+            { label: "Services", href: "/services" },
+            { label: "Perspective", href: "/market-infrastructure" },
+            { label: "About", href: "/about" },
+          ],
+        },
+        {
+          title: "Contact",
+          links: [
+            { label: "Get in touch", href: "/contact" },
+            ...(socialLinks.linkedin
+              ? [{ label: "LinkedIn", href: socialLinks.linkedin }]
+              : []),
+          ],
+        },
+      ]}
+      socials={[]}
+      legal={[]}
+      copyright={`© ${new Date().getFullYear()} BLEUMOTION. All rights reserved.`}
+    />
   )
 }

@@ -3,7 +3,7 @@ export const companyInfo = {
   address: "Dubai Silicon Oasis, Dubai, UAE",
   established: "2023",
   ownership: "Privately held",
-  sector: "Capital Markets",
+  sector: "Financial Markets",
 }
 
 export const contacts = {
@@ -14,8 +14,8 @@ export const contacts = {
   },
   sudip: {
     name: "Sudip Chatterjee",
-    role: "Senior Capital Markets Expert",
-    email: "Sudip.chaterjee@bleumotion.com",
+    role: "Senior Financial Markets Expert",
+    email: "sudip.chatterjee@bleumotion.com",
   },
 } as const
 
@@ -23,7 +23,10 @@ export const contacts = {
 export const contactEmail = contacts.stephan.email
 
 export const logo = {
+  /** Full vertical lockup (legacy). Prefer mark + wordmark. */
   src: "/logo-brand.png",
+  mark: "/logo-mark.png",
+  wordmark: "/logo-wordmark.png",
   alt: "BLEUMOTION logo",
 }
 
@@ -35,8 +38,7 @@ export const socialLinks = {
 export const navLinks = [
   { label: "Home", path: "/" },
   { label: "Services", path: "/services" },
-  { label: "Market Infrastructure", path: "/market-infrastructure" },
+  { label: "Perspective", path: "/market-infrastructure" },
   { label: "About", path: "/about" },
-  { label: "Team", path: "/team" },
   { label: "Contact", path: "/contact" },
 ] as const

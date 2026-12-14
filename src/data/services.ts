@@ -23,56 +23,58 @@ export interface ServiceArea {
 export const services: ServiceArea[] = [
   {
     id: "sovereign-fmi",
-    title: "Sovereign financial-market infrastructure and CSD transformation",
-    shortTitle: "Sovereign FMI & CSD",
+    title: "Sovereign Advisory",
+    shortTitle: "Sovereign Advisory",
     summary:
-      "Help institutions assess strategic priorities, governance, institutional responsibilities and transformation requirements.",
+      "Strategic priorities, governance and FMI responsibilities — from policy ambition to institutional design and digital operating environments.",
     problem:
-      "CSDs, exchanges and public sponsors often need a clear line from policy ambition to institutional design — including who owns what, which services matter next, and how board decisions should be sequenced.",
+      "FMIs, exchanges and public sponsors need a clear line from policy ambition to institutional design: ownership, sequencing and modernisation away from legacy platforms.",
     approach:
-      "BLEUMOTION provides independent strategic assurance and institutional blueprints. Work typically covers requirements baselines, market business cases, operating responsibilities, capital-market development priorities and, where relevant, international financial centre agendas — without assuming a single predetermined model.",
+      "Independent strategic assurance and institutional blueprints — requirements, market business cases, operating responsibilities and digitalisation readiness, including EU settlement pathways where relevant.",
     firstAssignment:
-      "A strategy-to-execution diagnostic and sequenced implementation roadmap.",
+      "A strategy-to-execution diagnostic and sequenced roadmap.",
     outputs: [
       "Requirements baseline",
       "Market business case",
       "Institutional responsibilities",
       "Board decision gates",
+      "Digitalisation readiness",
     ],
     icon: Building2,
   },
   {
     id: "global-custody",
-    title: "Global custody and international access",
-    shortTitle: "Global custody",
+    title: "Global Custody",
+    shortTitle: "Global Custody",
     summary:
-      "Map ICSD and global-custodian access options, eligibility, account requirements, participant workflows, and legal, tax, cash and FX dependencies.",
+      "FMI and custodian access options, eligibility, participant workflows and the legal, tax, cash and FX dependencies that unlock international connectivity.",
     problem:
-      "International access programmes stall when legal, tax, cash, FX and operating dependencies are unclear — or when existing links are under-used because participant workflows are incomplete.",
+      "International access stalls when legal, tax, cash, FX and operating dependencies are unclear — or when links sit idle because workflows remain incomplete.",
     approach:
-      "We help senior teams assess custody and international-access readiness: access models, eligibility and account requirements, participant journeys, and the operating changes needed to use established infrastructure effectively. BLEUMOTION advises on connectivity; it does not launch or operate a new ICSD.",
+      "Custody and international-access readiness: access models, eligibility, participant journeys and the shift from legacy stacks toward digital settlement environments. We advise on connectivity; we do not operate infrastructure.",
     firstAssignment:
       "An international-access or custody-readiness assessment.",
     outputs: [
       "Access-option comparison",
-      "Eligibility and account requirements",
-      "Dependency map (legal, tax, cash, FX)",
-      "Participant workflow priorities",
+      "Eligibility requirements",
+      "Dependency map",
+      "Workflow priorities",
+      "Digital settlement notes",
     ],
     icon: Globe2,
   },
   {
     id: "funds-etf",
-    title: "Funds, ETFs and post-trade services",
-    shortTitle: "Funds & post-trade",
+    title: "Funds & ETFs",
+    shortTitle: "Funds & ETFs",
     summary:
-      "Cover investment funds, ETFs, settlement, custody, asset servicing, participants and cash workflows.",
+      "Investment funds, ETFs, settlement, custody, asset servicing and cash workflows — clarified before operating models expand.",
     problem:
-      "Demand for new post-trade or investment-service offerings often outpaces clarity on operating models, participant roles and cash workflows.",
+      "Demand for new post-trade or investment offerings often outpaces clarity on operating models, participant roles and cash workflows.",
     approach:
-      "We support demand-led service development and operating-model reviews for funds, ETFs and related post-trade services — clarifying settlement, custody, asset servicing and cash responsibilities before implementation expands.",
+      "Demand-led service development and operating-model reviews for funds, ETFs and related post-trade services — clarifying responsibilities before implementation expands.",
     firstAssignment:
-      "A demand-led service-development assessment or operating-model review.",
+      "A service-development assessment or operating-model review.",
     outputs: [
       "Workflow maps",
       "Service priorities",
@@ -83,40 +85,40 @@ export const services: ServiceArea[] = [
   },
   {
     id: "restricted-assets",
-    title: "Frozen and restricted assets",
-    shortTitle: "Restricted assets",
+    title: "Restricted Assets",
+    shortTitle: "Restricted Assets",
     summary:
-      "Advisory on restricted or immobilised assets, sanctions-related custody, release mechanisms, asset exchanges and swaps, plus regulatory and operating questions.",
+      "Restricted or immobilised assets, sanctions-related custody, release mechanisms and asset exchanges — framed as assessment, not predetermined outcomes.",
     problem:
-      "Restricted or immobilised assets raise complex custody, regulatory and operating questions that sit apart from day-to-day FMI modernisation programmes.",
+      "Restricted or immobilised assets raise custody, regulatory and operating questions that sit apart from day-to-day FMI modernisation.",
     approach:
-      "This is a distinct advisory practice. BLEUMOTION helps institutions examine sanctions-related custody, release mechanisms, asset exchanges and swaps, and the associated regulatory and operating questions. Engagements are framed as assessment and design support — not as a predetermined legal or commercial outcome.",
+      "A distinct advisory practice for sanctions-related custody, release mechanisms, exchanges and swaps — assessment and design support, not a predetermined legal or commercial outcome.",
     firstAssignment:
-      "A bounded assessment of custody, regulatory and operating options for a defined restricted-asset question.",
+      "A bounded assessment of custody, regulatory and operating options.",
     outputs: [
-      "Issue framing and option set",
-      "Regulatory and operating considerations",
-      "Decision points for sponsors",
+      "Issue framing",
+      "Regulatory considerations",
+      "Sponsor decision points",
     ],
     icon: ShieldAlert,
   },
   {
     id: "programme-integration",
-    title: "Executive programme integration",
-    shortTitle: "Programme delivery",
+    title: "Programme Delivery",
+    shortTitle: "Programme Delivery",
     summary:
-      "Delivery governance, vendor-selection support, PMO, testing, participant readiness and implementation milestones.",
+      "Delivery governance, vendor selection, PMO, testing, participant readiness and milestones from assessment into execution.",
     problem:
-      "Even well-designed strategies fail when delivery governance, vendor choices, testing and participant readiness are not owned with executive discipline.",
+      "Well-designed strategies fail when delivery governance, vendor choices, testing and participant readiness lack executive ownership.",
     approach:
-      "We help senior sponsors put delivery structures in place: programme governance, vendor-selection support, PMO discipline, testing plans, participant readiness and milestone tracking from assessment into execution.",
+      "Delivery structures for senior sponsors: programme governance, vendor-selection support, PMO discipline, testing plans, participant readiness and milestone tracking.",
     firstAssignment:
       "An implementation-readiness assessment or delivery-governance design.",
     outputs: [
-      "Delivery governance model",
+      "Delivery governance",
       "Milestone plan",
-      "Testing and readiness checklist",
-      "Participant onboarding priorities",
+      "Testing checklist",
+      "Onboarding priorities",
     ],
     icon: Workflow,
   },

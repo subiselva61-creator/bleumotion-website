@@ -4,7 +4,6 @@ import Home from "./pages/Home"
 import Services from "./pages/Services"
 import MarketInfrastructure from "./pages/MarketInfrastructure"
 import About from "./pages/About"
-import Team from "./pages/Team"
 import Contact from "./pages/Contact"
 
 export default function App() {
@@ -19,9 +18,12 @@ export default function App() {
             element={<MarketInfrastructure />}
           />
           <Route path="/about" element={<About />} />
-          <Route path="/team" element={<Team />} />
           <Route path="/contact" element={<Contact />} />
 
+          <Route
+            path="/team"
+            element={<Navigate to="/about#leadership" replace />}
+          />
           <Route
             path="/challenge"
             element={<Navigate to="/market-infrastructure" replace />}

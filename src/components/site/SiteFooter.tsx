@@ -1,77 +1,87 @@
 import { Link } from "react-router-dom"
 
 import BrandLogo from "@/components/Logo"
-import {
-  Footer,
-  FooterBottom,
-  FooterColumn,
-  FooterContent,
-} from "@/components/ui/footer"
-import { ModeToggle } from "@/components/ui/mode-toggle"
 import { companyInfo, contacts, navLinks, socialLinks } from "@/config/site"
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-background border-border/60 w-full border-t px-4">
-      <div className="max-w-container mx-auto">
-        <Footer>
-          <FooterContent>
-            <FooterColumn className="col-span-2 sm:col-span-3 md:col-span-1">
-              <Link to="/" className="flex items-center gap-2">
-                <BrandLogo size="md" variant="horizontal" />
-              </Link>
-              <p className="text-muted-foreground mt-3 text-sm">
-                {companyInfo.name}
-              </p>
-              <p className="text-muted-foreground text-sm">
-                {companyInfo.address}
-              </p>
-            </FooterColumn>
-            <FooterColumn>
-              <h3 className="text-md pt-1 font-semibold">Navigation</h3>
-              {navLinks.map((link) => (
+    <footer className="mt-auto border-t border-[var(--meadow-border)] px-5 pt-14 pb-8">
+      <div className="mx-auto grid max-w-[1120px] gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Link to="/" className="inline-flex items-center gap-2">
+            <BrandLogo size="md" variant="horizontal" />
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--meadow-muted)]">
+            Independent executive advisory for financial markets and financial
+            market infrastructure.
+          </p>
+          <p className="mt-3 text-sm text-[var(--meadow-muted)]">
+            {companyInfo.name}
+            <br />
+            {companyInfo.address}
+          </p>
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold tracking-[0.14em] text-[var(--meadow-accent)] uppercase">
+            Navigation
+          </h3>
+          <ul className="mt-4 space-y-2">
+            {navLinks.map((link) => (
+              <li key={link.path}>
                 <Link
-                  key={link.path}
                   to={link.path}
-                  className="text-muted-foreground text-sm hover:text-foreground"
+                  className="text-sm text-[var(--meadow-muted)] hover:text-[var(--meadow-ink)]"
                 >
                   {link.label}
                 </Link>
-              ))}
-            </FooterColumn>
-            <FooterColumn>
-              <h3 className="text-md pt-1 font-semibold">Contact</h3>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold tracking-[0.14em] text-[var(--meadow-accent)] uppercase">
+            Contact
+          </h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
               <a
                 href={`mailto:${contacts.stephan.email}`}
-                className="text-muted-foreground break-all text-sm hover:text-foreground"
+                className="break-all text-[var(--meadow-muted)] hover:text-[var(--meadow-ink)]"
               >
                 {contacts.stephan.email}
               </a>
+            </li>
+            <li>
               <a
                 href={`mailto:${contacts.sudip.email}`}
-                className="text-muted-foreground break-all text-sm hover:text-foreground"
+                className="break-all text-[var(--meadow-muted)] hover:text-[var(--meadow-ink)]"
               >
                 {contacts.sudip.email}
               </a>
-              {socialLinks.linkedin && (
+            </li>
+            {socialLinks.linkedin ? (
+              <li>
                 <a
                   href={socialLinks.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground text-sm hover:text-foreground"
+                  className="text-[var(--meadow-muted)] hover:text-[var(--meadow-ink)]"
                 >
                   LinkedIn
                 </a>
-              )}
-            </FooterColumn>
-          </FooterContent>
-          <FooterBottom>
-            <div>
-              © {new Date().getFullYear()} BLEUMOTION. All rights reserved.
-            </div>
-            <ModeToggle />
-          </FooterBottom>
-        </Footer>
+              </li>
+            ) : null}
+          </ul>
+        </div>
+      </div>
+      <div
+        className="mx-auto mt-12 max-w-[1120px] overflow-hidden text-[clamp(2.5rem,12vw,7rem)] leading-none font-semibold tracking-tight text-[color-mix(in_oklab,var(--meadow-accent)_18%,transparent)] select-none"
+        aria-hidden="true"
+      >
+        BLEUMOTION
+      </div>
+      <div className="mx-auto mt-6 flex max-w-[1120px] flex-wrap items-center justify-between gap-3 border-t border-[var(--meadow-border)] pt-5 text-xs text-[var(--meadow-muted)]">
+        <span>© {new Date().getFullYear()} BLEUMOTION. All rights reserved.</span>
       </div>
     </footer>
   )

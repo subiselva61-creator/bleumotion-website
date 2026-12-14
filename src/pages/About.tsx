@@ -1,174 +1,232 @@
-import { ArrowRight, Mail, Share2 } from "lucide-react"
-import { Link } from "react-router-dom"
-import Hero from "@/components/sections/hero/default"
-import CTA from "@/components/sections/cta/default"
-import { Section } from "@/components/ui/section"
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { companyInfo, contacts, socialLinks } from "@/config/site"
+import { useEffect } from "react"
+import { Link, useLocation } from "react-router-dom"
+import { Mail, MapPin, Phone, Share2 } from "lucide-react"
+import { companyInfo, socialLinks } from "@/config/site"
+import { team } from "@/data/team"
 
-const bios = [
-  {
-    name: contacts.stephan.name,
-    role: contacts.stephan.role,
-    email: contacts.stephan.email,
-    body: "Founder & CEO of BLEUMOTION, with more than three decades of international executive experience and over twenty years at Euroclear. His prior work spans twelve international market links, European CSD integration, enterprise restructuring, investment-fund and ETF infrastructure and the MFEX acquisition. His education includes EPFL, EURECOM and Harvard Business School’s Program for Management Development.",
-  },
-  {
-    name: contacts.sudip.name,
-    role: contacts.sudip.role,
-    email: contacts.sudip.email,
-    body: "Senior capital-markets expert with more than twenty-five years of international experience and former Head of Global Capital Markets at Euroclear. His prior work includes i-Link, international access frameworks in Panama, Peru, the UAE and Saudi Arabia, collateralised issuance and digital green-bond distribution and settlement. His experience includes engagement with finance ministries, central banks and international financial institutions.",
-  },
-]
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
 
 export default function About() {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (!location.hash) return
+    const id = location.hash.slice(1)
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" })
+  }, [location.hash])
+
   return (
-    <>
-      <Hero
-        badge={
-          <Badge
-            variant="outline"
-            className="animate-appear border-brand/40 text-brand"
-          >
-            <span className="text-brand/90">Established 2023</span>
-          </Badge>
-        }
-        title="About BLEUMOTION"
-        description="An independent executive advisory firm focused on sovereign financial-market infrastructure, global custody and complex cross-border capital markets."
-        buttons={false}
-        mockup={false}
-        className="pb-12 sm:pb-16 md:pb-20"
-      />
-
-      <Section>
-        <div className="max-w-container mx-auto max-w-3xl">
-          <h2 className="text-3xl font-semibold sm:text-5xl">The firm</h2>
-          <p className="text-muted-foreground mt-6 text-lg leading-relaxed">
-            BLEUMOTION provides independent executive advice on sovereign
-            financial-market infrastructure, global custody, complex
-            cross-border capital markets and frozen financial assets. Its
-            clients include governments, central banks, regulators, FMIs,
-            financial institutions and institutional investors. The work covers
-            infrastructure design, transformation and international integration.
+    <div>
+      <section className="meadow-hero-band">
+        <div className="relative z-10 mx-auto flex max-w-[1120px] flex-col gap-5 px-5 pt-16 pb-24">
+          <p className="meadow-kicker">The firm</p>
+          <h1 className="font-heading max-w-3xl text-4xl font-semibold tracking-tight text-[var(--meadow-ink)] sm:text-5xl">
+            About BLEUMOTION
+          </h1>
+          <p className="max-w-2xl text-lg leading-relaxed text-[var(--meadow-muted)]">
+            An independent executive advisory firm focused on financial markets,
+            including management of pre- and post-trade financial market
+            infrastructure, evolving market regulations, global custody and
+            payment systems administration, and complex cross-border capital
+            flows across markets.
           </p>
-          <p className="text-muted-foreground mt-4 text-lg leading-relaxed">
-            Expertise includes CSDs and ICSDs, securities settlement, custody
-            and post-trade operations, investment funds, ETFs, capital-market
-            development and international financial centres. A further advisory
-            area addresses restricted or immobilised assets, sanctions-related
-            custody, release mechanisms, asset exchanges and swaps, and the
-            associated regulatory and operating questions.
-          </p>
-          <p className="text-muted-foreground mt-4 text-lg leading-relaxed">
-            The firm addresses institutional, regulatory and operational
-            challenges across jurisdictions. It draws on more than thirty years
-            of executive leadership and experience in over fifty international
-            markets. It works with senior decision-makers from assessment into
-            execution to improve connectivity and institutional outcomes, with
-            emphasis on governance, resilient institutional design and
-            disciplined delivery.
-          </p>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {[
-              { label: "Registered name", value: companyInfo.name },
-              { label: "Location", value: companyInfo.address },
-              { label: "Established", value: companyInfo.established },
-              {
-                label: "Sector",
-                value: `${companyInfo.sector} · ${companyInfo.ownership}`,
-              },
-            ].map((fact) => (
-              <Card
-                key={fact.label}
-                className="surface-card surface-card-interactive ring-0"
-              >
-                <CardHeader className="pb-2">
-                  <CardDescription className="text-brand/80 text-xs font-semibold tracking-wide uppercase">
-                    {fact.label}
-                  </CardDescription>
-                  <CardTitle className="text-base font-medium">
-                    {fact.value}
-                  </CardTitle>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
-
-          {socialLinks.linkedin && (
-            <a
-              href={socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground mt-8 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-            >
-              <Share2 className="size-4" aria-hidden="true" />
-              BLEUMOTION on LinkedIn
-            </a>
-          )}
         </div>
-      </Section>
+      </section>
 
-      <Section className="bg-muted/30">
-        <div className="max-w-container mx-auto">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold sm:text-5xl">Leadership</h2>
-            <p className="text-muted-foreground mt-4">
-              Prior institutional roles described below are personal executive
-              experience. They are not BLEUMOTION client assignments.
+      <section className="mx-auto grid max-w-[1120px] gap-10 px-5 py-16 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2 className="font-heading text-3xl font-semibold">The firm</h2>
+          <div className="mt-6 space-y-4 text-lg leading-relaxed text-[var(--meadow-muted)]">
+            <p>
+              BLEUMOTION provides independent executive advice on financial
+              markets — spanning pre- and post-trade FMI, global custody,
+              payment systems administration, complex cross-border capital flows
+              and frozen financial assets. Clients include governments, central
+              banks, regulators, FMIs, financial institutions and institutional
+              investors.
+            </p>
+            <p>
+              Expertise covers financial market infrastructures (exchanges,
+              CCPs, depositories and related systems), securities settlement,
+              custody and post-trade operations, investment funds, ETFs,
+              financial-market development and international financial centres —
+              plus restricted or immobilised assets.
+            </p>
+            <p>
+              The firm draws on more than thirty years of executive leadership
+              across fifty-plus international markets, working with senior
+              decision-makers from assessment into execution.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {bios.map((bio) => (
-              <Card
-                key={bio.email}
-                className="surface-card ring-0"
+        </div>
+        <div className="overflow-hidden rounded-[var(--meadow-radius)] border border-[var(--meadow-border)]">
+          <img
+            src="/images/section-advisory.jpg"
+            alt="Executive advisory discussion"
+            className="aspect-[4/3] h-full w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1120px] px-5 pb-8">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: "Registered name", value: companyInfo.name },
+            { label: "Location", value: companyInfo.address },
+            { label: "Established", value: companyInfo.established },
+            {
+              label: "Sector",
+              value: `${companyInfo.sector} · ${companyInfo.ownership}`,
+            },
+          ].map((fact) => (
+            <div key={fact.label} className="meadow-panel p-5">
+              <p className="meadow-kicker">{fact.label}</p>
+              <p className="mt-2 text-sm font-medium">{fact.value}</p>
+            </div>
+          ))}
+        </div>
+        {socialLinks.linkedin ? (
+          <a
+            href={socialLinks.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--meadow-ink)] underline-offset-4 hover:underline"
+          >
+            <Share2 className="size-4" aria-hidden="true" />
+            BLEUMOTION on LinkedIn
+          </a>
+        ) : null}
+      </section>
+
+      <section id="leadership" className="scroll-mt-24 border-t border-[var(--meadow-border)]">
+        <div className="mx-auto max-w-[1120px] px-5 py-16">
+          <h2 className="font-heading text-3xl font-semibold sm:text-4xl">
+            Leadership
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--meadow-muted)]">
+            Prior institutional roles described below are personal executive
+            experience. They are not BLEUMOTION client assignments.
+          </p>
+
+          <div className="mt-14 space-y-20">
+            {team.map((member) => (
+              <article
+                key={member.id}
+                id={member.id}
+                className="scroll-mt-28 grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14"
               >
-                <CardHeader>
-                  <CardTitle>{bio.name}</CardTitle>
-                  <CardDescription className="text-brand font-medium">
-                    {bio.role}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {bio.body}
-                  </p>
-                  <a
-                    href={`mailto:${bio.email}`}
-                    className="text-brand mt-6 inline-flex items-center gap-2 break-all text-sm font-medium underline-offset-4 hover:underline"
+                <div className="lg:sticky lg:top-24 lg:self-start">
+                  <span
+                    aria-hidden="true"
+                    className="mb-5 flex size-14 items-center justify-center rounded-[var(--meadow-radius-sm)] bg-[var(--meadow-wash)] text-lg font-semibold tracking-tight text-[var(--meadow-ink)]"
                   >
-                    <Mail className="size-4 shrink-0" aria-hidden="true" />
-                    {bio.email}
-                  </a>
-                </CardContent>
-              </Card>
+                    {initials(member.name)}
+                  </span>
+                  <h3 className="font-heading text-2xl font-semibold tracking-tight">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[var(--meadow-accent)]">
+                    {member.role}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--meadow-muted)]">
+                    {member.summary}
+                  </p>
+                  <div className="mt-6 space-y-3 border-t border-[var(--meadow-border)] pt-5 text-sm">
+                    {member.location ? (
+                      <p className="flex items-center gap-2 text-[var(--meadow-muted)]">
+                        <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                        {member.location}
+                      </p>
+                    ) : null}
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="flex items-center gap-2 break-all text-[var(--meadow-ink)] hover:text-[var(--meadow-accent)]"
+                    >
+                      <Mail className="size-4 shrink-0" aria-hidden="true" />
+                      {member.email}
+                    </a>
+                    {member.phone ? (
+                      <a
+                        href={`tel:${member.phone.replace(/\s/g, "")}`}
+                        className="flex items-center gap-2 text-[var(--meadow-ink)] hover:text-[var(--meadow-accent)]"
+                      >
+                        <Phone className="size-4 shrink-0" aria-hidden="true" />
+                        {member.phone}
+                      </a>
+                    ) : null}
+                    {member.linkedin ? (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-[var(--meadow-ink)] hover:text-[var(--meadow-accent)]"
+                      >
+                        <Share2 className="size-4 shrink-0" aria-hidden="true" />
+                        LinkedIn profile
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {member.highlights.map((highlight) => (
+                      <div key={highlight.value} className="meadow-panel p-5">
+                        <p className="font-heading text-2xl font-semibold tracking-tight text-[var(--meadow-accent)]">
+                          {highlight.value}
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--meadow-muted)]">
+                          {highlight.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-10 space-y-5">
+                    {member.paragraphs.map((paragraph) => (
+                      <p
+                        key={paragraph.slice(0, 48)}
+                        className="leading-relaxed text-[var(--meadow-muted)]"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                  <div className="mt-10">
+                    <h4 className="meadow-kicker">Background</h4>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {member.credentials.map((credential) => (
+                        <li
+                          key={credential}
+                          className="rounded-full border border-[var(--meadow-border)] px-3 py-1.5 text-sm text-[var(--meadow-muted)]"
+                        >
+                          {credential}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
-
-          <div className="mt-10 text-center">
-            <Link
-              to="/team"
-              className="text-foreground inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-            >
-              Read the full profiles
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
-      </Section>
+      </section>
 
-      <CTA
-        title="Connect with the BLEUMOTION team"
-        buttons={[{ href: "/contact", text: "Get in Touch", variant: "default" }]}
-      />
-    </>
+      <section className="mx-auto max-w-[1120px] px-5 pb-16">
+        <div className="meadow-panel flex flex-col gap-4 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
+            Connect with the BLEUMOTION team
+          </h2>
+          <Link to="/contact" className="meadow-btn shrink-0">
+            Get in Touch
+          </Link>
+        </div>
+      </section>
+    </div>
   )
 }
